@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oops - Error</title>
+  <link rel="shortcut icon" href="/assets/HGA/CAP HG Colored Emblem.png" type="image/x-icon">
+  <link rel="stylesheet" href="/css/CAPstylesheet.css">
+  <script type="module" src="/js/header.js"></script>
+  <script type="module" src="/js/footer.js"></script>
+  <script src="/js/partials.js" defer></script>
+  <script type="module" src="/js/breadcrumbs.js"></script>
+</head>
+
+<body>
+  <!-- Full-Width Header & Navigation Web Component -->
+  <site-header></site-header>
+
+  <!-- Main Layout Wrapper -->
+  <div class="content-container container-inner">
+
+    <!-- 2. Main Area -->
+    <main class="main">
+      <bread-crumbs></bread-crumbs>
+      <header class="main-content-header">
+        <h1>The Page You Requested is No Longer Available</h1>
+      </header>
+
+      <!-- Split Body Layout Wrapper -->
+      <div class="main-body-layout">
+        <!-- Primary Article Content -->
+        <article class="main-content">
+          <p>Body content goes here...</p>
+
+          <section id="sec1" class="content-section">
+            <h2>You may not be able to find this page because of:</h2>
+            <ul>
+              <li>An out-of-date bookmark or favorite</li>
+              <li>A search engine that has an out-of-date listing for us</li>
+              <li>A mistyped address</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer Web Component -->
+  <site-footer></site-footer>
+
+</body>
+</html>

@@ -4,30 +4,13 @@ export const NAV_STRUCTURE = [
         href: "/pages/about/who-we-are.html",
         children: [
             { title: "Who We Are", href: "/pages/about/who-we-are.html" },
-            { title: "Our History", href: "/pages/about/history.html" },
-            { title: "What We Do", href: "/pages/about/what-we-do.html" },
-            { title: "From the Commandant", href: "/pages/about/commandant.html" }
+            { title: "Program History", href: "/pages/about/history.html" },
+            { title: "From the Commandant", href: "/pages/about/commandant.html" },
+                        { title: "Unoffical Website", href: "/pages/home.html" }
+
         ]
     },
-    {
-        title: "Drill & Ceremonies",
-        href: "/pages/drill/drill.html",
-        children: [
-            { title: "Manuals", href: "/pages/drill/drill.html" },
-            { title: "History of Drill", href: "/pages/drill/drill.html" },
-            { title: "Errors & Typos", href: "/pages/drill/errors.html" }
-        ]
-    },
-    {
-        title: "Color Guard",
-        href: "/pages/color-guard/color-guard.html",
-        children: [
-            { title: "Manual of Arms", href: "/pages/color-guard/manual-of-arms.html" },
-            { title: "Posting & Retrieving", href: "/pages/color-guard/manual-of-arms.html" },
-            { title: "Parades", href: "/pages/color-guard/manual-of-arms.html" }
-        ]
-    },
-    {
+        {
         title: "Honor Guard",
         href: "/pages/honor-guard/honor-guard.html",
         children: [
@@ -44,6 +27,21 @@ export const NAV_STRUCTURE = [
                     { title: "Graduation Criteria", href: "/pages/honor-guard/honor-guard-academy/standards.html" }
                 ]
             }
+        ]
+    },
+    {
+        title: "Color Guard",
+        href: "/pages/color-guard/color-guard.html",
+        children: [
+        ]
+    },
+    {
+        title: "Drill & Ceremonies",
+        href: "/pages/drill/drill.html",
+        children: [
+            { title: "Overview", href: "/pages/drill/drill.html" },
+            { title: "Flags & Precedence", href: "/pages/drill/flags.html" },
+            { title: "Errors & Doctrinal Lineage", href: "/pages/drill/errors.html" }
         ]
     },
     {

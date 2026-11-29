@@ -2,31 +2,156 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CAP Honor Guard</title>
-    <link rel="shortcut icon" href="/assets/HGA/CAP HG Colored Emblem.png" type="image/x-icon">
-    <link rel="stylesheet" href="/css/CAPstylesheet.css">
-    <script type="module" src="/js/header.js"></script>
-    <script type="module" src="/js/footer.js"></script>
-    <script src="/js/partials.js" defer></script>
-    <script type="module" src="/js/breadcrumbs.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Honor Guard Online Exam - Civil Air Patrol Honor Guard</title>
+
+  <!-- Typography matching stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Ubuntu:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="shortcut icon" href="/assets/HGA/CAP HG Colored Emblem.png" type="image/x-icon">
+  <link rel="stylesheet" href="/css/CAPstylesheet.css">
+  <script type="module" src="/js/header.js"></script>
+  <script type="module" src="/js/footer.js"></script>
+  <script src="/js/partials.js" defer></script>
+  <script type="module" src="/js/breadcrumbs.js"></script>
+
+  <style>
+    /* Scoped Quiz Engine Styling matching CAPstylesheet.css */
+    .quiz-wrapper {
+      background: var(--body);
+      border: 1px solid #d1d5db;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .quiz-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--blue);
+      color: var(--white);
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      font-family: "Rajdhani", sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .quiz-question-card {
+      background: var(--white);
+      border: 1px solid #d1d5db;
+      border-left: 4px solid var(--blue);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-question-card.is-correct {
+      border-left-color: #15803d;
+    }
+
+    .quiz-question-card.is-incorrect {
+      border-left-color: var(--red);
+    }
+
+    .quiz-q-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--dark-grey);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 12px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .quiz-option-label:hover {
+      background: #eef2ff;
+      border-color: var(--nav-blue);
+    }
+
+    .quiz-option-label input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--blue);
+    }
+
+    .quiz-rationale {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      background: #f3f4f6;
+      border-top: 1px solid #e5e7eb;
+      color: var(--grey);
+    }
+
+    .quiz-rationale.visible {
+      display: block;
+    }
+
+    .quiz-controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .btn-secondary {
+      background-color: var(--grey);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--dark-grey);
+    }
+
+    .quiz-results-panel {
+      display: none;
+      background: var(--white);
+      border: 2px solid var(--blue);
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .quiz-results-panel.visible {
+      display: block;
+    }
+  </style>
 </head>
 
 <body>
-    <!-- Full-Width Header & Navigation Web Component -->
-    <site-header></site-header>
+  <!-- Full-Width Header & Navigation Web Component -->
+  <site-header></site-header>
 
-    <!-- Main Layout Wrapper -->
-    <div class="content-container container-inner">
-        <!-- 1. Left Side Nav (Omit this whole <aside> element if the page doesn't need a sidebar) -->
+  <!-- Main Layout Wrapper -->
+  <div class="content-container container-inner">
+    <!-- 1. Left Side Nav -->
     <aside class="side-nav">
       <h4>Honor Guard</h4>
       <ul>
-        <li><a href="/pages/honor-guard/creed.html">Creed & Motto</a></li>
+        <li><a href="/pages/honor-guard/creed.html">Creed &amp; Motto</a></li>
         <li><a href="/pages/honor-guard/uniform.html">Uniform</a></li>
         <li><a href="/pages/honor-guard/ceremonies.html">Ceremonies</a></li>
-        <li><a href="/pages/honor-guard/online-quiz.html" class="active" aria-current="page">Exam</a></li>
+        <li><a href="/pages/honor-guard/exam.html" class="active" aria-current="page">Exam</a></li>
         <li class="has-sub">
           <a href="/pages/honor-guard/honor-guard-academy/about.html">Honor Guard Academy</a>
           <ul class="sub-nav">
@@ -38,92 +163,306 @@
       </ul>
     </aside>
 
-        <!-- 2. Main Area -->
-        <main class="main">
-            <bread-crumbs></bread-crumbs>
-            <header class="main-content-header">
-                <h1>From the National Commander</h1>
-            </header>
+    <!-- 2. Main Area -->
+    <main class="main">
+      <bread-crumbs></bread-crumbs>
+      <header class="main-content-header">
+        <h1>Honor Guard Online Exam</h1>
+      </header>
 
-            <!-- Split Body Layout Wrapper -->
-            <div class="main-body-layout">
-                <!-- Primary Article Content -->
-                <article class="main-content">
-                    <p>Body content goes here...</p>
+      <!-- Split Body Layout Wrapper -->
+      <div class="main-body-layout">
+        <!-- Primary Article Content -->
+        <article class="main-content">
+          <p>This supplemental study examination evaluates your knowledge of Civil Air Patrol Honor Guard doctrine, uniform wear standards (CAPR 39-1), ceremonial drill distinctions (DAFMAN 34-165), flag precedence (CAPR 900-2), and safety restrictions.</p>
 
-                    <section id="sec1" class="content-section">
-                        <h2>Section 1</h2>
-                        <p>Section 1 details...</p>
-                    </section>
+          <!-- Section 1: Interactive Practice Assessment -->
+          <section id="practice-exam" class="content-section">
+            <h2>Knowledge Practice Assessment</h2>
 
-                    <section id="sec2" class="content-section">
-                        <h2>Section 2</h2>
-                        <p>Section 2 details...</p>
-                    </section>
+            <div class="quiz-wrapper" id="hg-quiz-container">
+              <div class="quiz-status-bar">
+                <span id="quiz-progress-text">Answered: 0 / 12</span>
+                <span>Passing Standard: 80% (10/12)</span>
+              </div>
 
-                    <section id="sec3" class="content-section">
-                        <h2>Section 3</h2>
-                        <p>Section 3 details...</p>
+              <form id="hg-exam-form">
+                <div id="quiz-questions-list"></div>
 
-                        <div class="table-container">
-                            <table class="cap-table">
-                                <thead>
-                                    <tr>
-                                        <th>Award / Milestone</th>
-                                        <th>Grade / Rank</th>
-                                        <th>Testing Requirements</th>
-                                        <th>Notes</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>General Billy Mitchell</td>
-                                        <td>Cadet Second Lieutenant</td>
-                                        <td>Leadership, Aerospace, CPFT</td>
-                                        <td>Eligible for collegiate scholarship</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Amelia Earhart</td>
-                                        <td>Cadet Captain</td>
-                                        <td>Comprehensive Leadership &amp; Aerospace</td>
-                                        <td>Staff officer milestone</td>
-                                    </tr>
-                                    <tr>
-                                        <td>General Ira C. Eaker</td>
-                                        <td>Cadet Lieutenant Colonel</td>
-                                        <td>Essay, Speech, Cadet Staff College</td>
-                                        <td>Senior cadet phase completion</td>
-                                    </tr>
-                                    <tr>
-                                        <td>General Carl A. Spaatz</td>
-                                        <td>Cadet Colonel</td>
-                                        <td>Proctored closed-book exam, PFT</td>
-                                        <td>Requires designated proctor</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
+                <div class="quiz-controls">
+                  <button type="submit" id="btn-submit-exam">Grade Exam</button>
+                  <button type="button" id="btn-restart-exam" class="btn-secondary">Restart Test</button>
+                </div>
+              </form>
 
-                    </section>
-                </article>
-
-                <!-- 3. Embedded In-Page Links (Right Rail) -->
-                <aside class="main-links" aria-label="In-page navigation">
-                    <h4>Related Links</h4>
-                    <br>
-                    <ul>
-                        <li><a href="#sec1" class="active" aria-current="page">Section 1</a></li>
-                        <li><a href="#sec2">Section 2</a></li>
-                        <li><a href="#sec3">Section 3</a></li>
-                    </ul>
-                </aside>
+              <div id="quiz-results-panel" class="quiz-results-panel">
+                <h3 id="results-headline" style="color: var(--blue); margin-bottom: 8px;">Exam Results</h3>
+                <p id="results-summary" style="font-size: 1rem; font-weight: 700;"></p>
+                <p id="results-guidance" style="margin-bottom: 0;"></p>
+              </div>
             </div>
-        </main>
-    </div>
+          </section>
 
-    <!-- Footer Web Component -->
-    <site-footer></site-footer>
+          <!-- Section 2: Official HGA Evaluation Standards -->
+          <section id="evaluation-standards" class="content-section">
+            <h2>Honor Guard Academy Evaluation Breakdown</h2>
+            <p>At an accredited Civil Air Patrol Honor Guard Academy, cadets are evaluated across academic, uniform, and ceremonial performance blocks.</p>
 
+          </section>
+        </article>
+
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer Web Component -->
+  <site-footer></site-footer>
+
+  <script>
+    const EXAM_STORAGE_KEY = "cap_hg_practice_exam_v1";
+
+    const EXAM_QUESTIONS = [
+      {
+        id: "q1",
+        question: "1. Which Department of the Air Force manual serves as the primary procedural reference for Civil Air Patrol Honor Guard ceremonial drill?",
+        options: [
+          "DAFPAM 34-1203, Drill and Ceremonies",
+          "DAFMAN 34-165, Honor Guards",
+          "AFPAM 34-1202, Guide to Protocol",
+          "TC 3-21.5, Drill and Ceremonies"
+        ],
+        answer: 1,
+        rationale: "DAFMAN 34-165 governs Honor Guard ceremonial drill (slow cadence, high mark time, toes together at Attention), whereas DAFPAM 34-1203 and CAPP 60-33 govern standard regulation and color guard drill."
+      },
+      {
+        id: "q2",
+        question: "2. Which of the following items is prohibited for use by Civil Air Patrol Honor Guards under CAPR 39-1 and CAPR 60-2?",
+        options: [
+          "Deactivated replica M1 parade rifles",
+          "White web pistol belts with chrome keepers",
+          "Bayonets, swords, sabers, and firing parties",
+          "High-gloss low quarters fitted with heel taps and cheaters"
+        ],
+        answer: 2,
+        rationale: "Per CAPR 39-1 and CAPR 60-2, bayonets, swords, sabers, operational weapons, and firing party details are prohibited."
+      },
+      {
+        id: "q3",
+        question: "3. During funeral details, what is the strict safety rule regarding Civil Air Patrol Honor Guardsmen and caskets?",
+        options: [
+          "Cadets may act as pallbearers only if supervised by a senior member",
+          "CAP Honor Guardsmen are prohibited from acting as pallbearers to carry a casket",
+          "Four cadets minimum are required to carry a casket from the hearse",
+          "Cadets may carry a casket only during indoor church services"
+        ],
+        answer: 1,
+        rationale: "CAP Honor Guardsmen are prohibited from carrying a casket at any time to prevent injury or mishandling. Escorting beside a church truck (casket dolly) or carrying an urn with OIC approval is permitted."
+      },
+      {
+        id: "q4",
+        question: "4. When wearing the Service Dress Honor Guard Uniform (Class A), where is the white pistol belt positioned?",
+        options: [
+          "Over the top coat button",
+          "Directly over the trouser waistband beneath the coat",
+          "Between the second and third buttons (counting from the top) with the buckle centered",
+          "Around the waist only when folding the U.S. Flag"
+        ],
+        answer: 2,
+        rationale: "On the Class A Service Dress coat, the pistol belt rests between the 2nd and 3rd buttons from the top."
+      },
+      {
+        id: "q5",
+        question: "5. What is the proper position of the Service Cap chinstrap during an Honor Guard performance?",
+        options: [
+          "Worn flush against the front of the hat above the visor",
+          "Worn in the down position firmly under the front of the chin",
+          "Removed completely for indoor ceremonies",
+          "Positioned on the left side of the cap"
+        ],
+        answer: 1,
+        rationale: "The chinstrap is worn in the down position under the chin during performances only, and adjusted flush to the hat parallel to the ground at all other times, with the buckle on the wearer's right."
+      },
+      {
+        id: "q6",
+        question: "6. In the Order of Precedence for flag displays (CAPR 900-2), where are Civil Air Patrol flags positioned?",
+        options: [
+          "Immediately after State and Territorial flags",
+          "Immediately following the United States Flag and ahead of foreign national flags",
+          "After all military service academy flags",
+          "To the left of the Squadron guidon only"
+        ],
+        answer: 1,
+        rationale: "Civil Air Patrol flags (National, Region, Wing, Group, Squadron) are second in precedence immediately following the United States Flag."
+      },
+      {
+        id: "q7",
+        question: "7. Which uniform combination is the ONLY authorized Honor Guard uniform for funeral or memorial services?",
+        options: [
+          "Blue Service Honor Guard Uniform (Class B) with short sleeves",
+          "Service Dress Honor Guard Uniform (Class A)",
+          "Standard Corporate Service Uniform",
+          "Airman Battle Uniform (ABU) with white gloves"
+        ],
+        answer: 1,
+        rationale: "The Service Dress Honor Guard Uniform (Class A) is the only acceptable Honor Guard uniform for funeral or memorial services; Class B may never be substituted due to warm weather."
+      },
+      {
+        id: "q8",
+        question: "8. How does the Position of Attention in ceremonial drill differ from standard regulation drill?",
+        options: [
+          "Feet are placed 12 inches apart",
+          "Heels are together with feet at a 45-degree angle",
+          "Both heels and toes are placed completely together",
+          "Hands are cupped behind the back"
+        ],
+        answer: 2,
+        rationale: "In ceremonial drill (DAFMAN 34-165), both heels and toes are placed completely together at Attention, and knees are raised higher during Mark Time. Color guards must never adopt these movements."
+      },
+      {
+        id: "q9",
+        question: "9. Who is authorized to wear the silver Honor Guard shoulder cord per CAPR 60-1 and CAPR 39-1?",
+        options: [
+          "Both cadet and adult senior member Honor Guardsmen",
+          "Cadet members of Honor Guards only; adult leaders do not wear the cord",
+          "Any cadet who has completed Achievement 1",
+          "Cadet Color Guard commanders only"
+        ],
+        answer: 1,
+        rationale: "Per CAPR 60-1 §8.4.6.2, cadet Honor Guard members wear the Vanguard-standard silver shoulder cord; adult leaders are prohibited from wearing Honor Guard shoulder cords."
+      },
+      {
+        id: "q10",
+        question: "10. When is a cadet authorized to wear the Cadet First Sergeant Diamond insignia in an Honor Guard?",
+        options: [
+          "Permanently after graduating from a Regional Honor Guard Academy",
+          "Only while participating at activities where assigned as the CAP Honor Guard First Sergeant",
+          "Whenever serving as C/OIC of a Colors Element",
+          "During all regular squadron meetings"
+        ],
+        answer: 1,
+        rationale: "Per CAPR 39-1 §10.10.4, the Cadet First Sergeant diamond is worn only while actively assigned as the CAP Honor Guard First Sergeant."
+      },
+      {
+        id: "q11",
+        question: "11. On the POW/MIA Missing Man Table, what does the slice of lemon on the bread plate symbolize?",
+        options: [
+          "The purity of their intentions to answer the call to arms",
+          "The tears shed by missing service members and their families",
+          "The bitter fate of those captured or missing in a foreign land",
+          "The frailty of a prisoner standing alone against oppressors"
+        ],
+        answer: 2,
+        rationale: "The slice of lemon reminds us of their bitter fate; the pinch of salt symbolizes the tears of the missing and their families."
+      },
+      {
+        id: "q12",
+        question: "12. What is the Civil Air Patrol Honor Guard Motto?",
+        options: [
+          "Semper Vigilans – Always Vigilant",
+          "Sharp, Crisp, and Motionless by Choice",
+          "Honor Guard - Not to set the standards, but to exceed them!",
+          "Service Before Self, Precision in All Things"
+        ],
+        answer: 2,
+        rationale: "The Honor Guard Motto is: 'Honor Guard - Not to set the standards, but to exceed them!'"
+      }
+    ];
+
+    const questionsListEl = document.getElementById("quiz-questions-list");
+    const progressTextEl = document.getElementById("quiz-progress-text");
+    const examFormEl = document.getElementById("hg-exam-form");
+    const restartBtnEl = document.getElementById("btn-restart-exam");
+    const resultsPanelEl = document.getElementById("quiz-results-panel");
+    const resultsHeadlineEl = document.getElementById("results-headline");
+    const resultsSummaryEl = document.getElementById("results-summary");
+    const resultsGuidanceEl = document.getElementById("results-guidance");
+
+    let savedAnswers = JSON.parse(localStorage.getItem(EXAM_STORAGE_KEY) || "{}");
+
+    function updateProgress() {
+      const answeredCount = Object.keys(savedAnswers).length;
+      progressTextEl.textContent = `Answered: ${answeredCount} / ${EXAM_QUESTIONS.length}`;
+    }
+
+    function renderQuestions() {
+      questionsListEl.innerHTML = EXAM_QUESTIONS.map((q, qIndex) => {
+        const optionsHtml = q.options.map((opt, optIndex) => {
+          const isChecked = savedAnswers[q.id] === optIndex ? "checked" : "";
+          return `
+            <label class="quiz-option-label">
+              <input type="radio" name="${q.id}" value="${optIndex}" ${isChecked}>
+              <span>${opt}</span>
+            </label>
+          `;
+        }).join("");
+
+        return `
+          <div class="quiz-question-card" id="card-${q.id}">
+            <div class="quiz-q-title">${q.question}</div>
+            <div class="quiz-options">${optionsHtml}</div>
+            <div class="quiz-rationale" id="rationale-${q.id}">
+              <strong>Doctrinal Reference:</strong> ${q.rationale}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Bind change listeners for localStorage persistence
+      questionsListEl.querySelectorAll('input[type="radio"]').forEach((radio) => {
+        radio.addEventListener("change", (e) => {
+          savedAnswers[e.target.name] = parseInt(e.target.value, 10);
+          localStorage.setItem(EXAM_STORAGE_KEY, JSON.stringify(savedAnswers));
+          updateProgress();
+        });
+      });
+
+      updateProgress();
+    }
+
+    examFormEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let score = 0;
+
+      EXAM_QUESTIONS.forEach((q) => {
+        const card = document.getElementById(`card-${q.id}`);
+        const rationale = document.getElementById(`rationale-${q.id}`);
+        const userChoice = savedAnswers[q.id];
+
+        card.classList.remove("is-correct", "is-incorrect");
+        rationale.classList.add("visible");
+
+        if (userChoice === q.answer) {
+          score++;
+          card.classList.add("is-correct");
+        } else {
+          card.classList.add("is-incorrect");
+        }
+      });
+
+      const pct = Math.round((score / EXAM_QUESTIONS.length) * 100);
+      const passed = pct >= 80;
+
+      resultsPanelEl.classList.add("visible");
+      resultsHeadlineEl.textContent = passed ? "Assessment Passed" : "Review Required";
+      resultsHeadlineEl.style.color = passed ? "#15803d" : "var(--red)";
+      resultsSummaryEl.textContent = `Score: ${score} out of ${EXAM_QUESTIONS.length} (${pct}%)`;
+      resultsGuidanceEl.textContent = passed
+        ? "You met the 80% mastery threshold. Review the doctrinal rationales above to reinforce any missed items."
+        : "An 80% score is required to meet academy mastery standards. Review the highlighted explanations above, consult CAPR 39-1 and DAFMAN 34-165, and click 'Restart Test' to try again.";
+
+      resultsPanelEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    restartBtnEl.addEventListener("click", () => {
+      savedAnswers = {};
+      localStorage.removeItem(EXAM_STORAGE_KEY);
+      resultsPanelEl.classList.remove("visible");
+      renderQuestions();
+    });
+
+    renderQuestions();
+  </script>
 </body>
 
 </html>

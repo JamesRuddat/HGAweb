@@ -63,7 +63,7 @@ export class SiteHeader extends HTMLElement {
             <img src="/assets/HGA/CAP HG Colored Emblem.png" alt="CAP HG Emblem" class="header-emblem">
             <div class="header-text">
               <h1>Civil Air Patrol Honor Guard</h1>
-              <h3>Unit Training &amp; Program Guide</h3>
+              <h3>Academy Training &amp; Program Guide</h3>
             </div>
           </div>
 

@@ -1,59 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Drill & Ceremonies</title>
+  <title>Drill &amp; Ceremonies Overview</title>
+
+  <!-- Typography matching stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Ubuntu:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
   <link rel="shortcut icon" href="/assets/HGA/CAP HG Colored Emblem.png" type="image/x-icon">
   <link rel="stylesheet" href="/css/CAPstylesheet.css">
   <script type="module" src="/js/header.js"></script>
   <script type="module" src="/js/footer.js"></script>
   <script type="module" src="/js/breadcrumbs.js"></script>
 </head>
+
 <body>
+  <!-- Full-Width Header & Navigation Web Component -->
   <site-header></site-header>
 
+  <!-- Main Layout Wrapper -->
   <div class="content-container container-inner">
+    <!-- Left Side Navigation -->
     <aside class="side-nav">
-      <h4>Drill & Ceremonies</h4>
+      <h4>Drill &amp; Ceremonies</h4>
       <ul>
-        <li><a href="/pages/drill/drill.html" class="active">Overview</a></li>
-        <li><a href="/pages/drill/errors.html">Errors & Typos</a></li>
+        <li><a href="/pages/drill/drill.html" class="active" aria-current="page">Overview</a></li>
+        <li><a href="/pages/drill/flags.html">Flags &amp; Precedence</a></li>
+        <li><a href="/pages/drill/errors.html">Errors &amp; Doctrinal Lineage</a></li>
       </ul>
     </aside>
 
+    <!-- Main Area -->
     <main class="main">
       <bread-crumbs></bread-crumbs>
 
       <header class="main-content-header">
-        <h1>Errors & Typos</h1>
+        <h1>Drill &amp; Ceremonies Overview</h1>
       </header>
 
+      <!-- Split Body Layout Wrapper -->
       <div class="main-body-layout">
+        <!-- Primary Article Content -->
         <article class="main-content">
-          <section id="role">
-            <p>Color guards represent the heartbeat of squadron and group-level ceremonies. Composed of four cadets (two flag bearers and two rifle guards), color guards provide essential ceremonial training and represent Civil Air Patrol at community parades, school assemblies, sporting events, and cadet competitions.</p>
+          <p>Drill and ceremonies instill discipline, teamwork, esprit de corps, and immediate responsiveness to commands across Civil Air Patrol. Every cadet and senior member participates in regulation drill during unit meetings, encampments, and formal reviews, while specialized details execute color guard and Honor Guard movements.</p>
+
+          <div class="blue-box">
+            Core Doctrinal Rule: Civil Air Patrol separates standard regulation drill from ceremonial drill. Standard squadrons and color guards march using quick-time regulation doctrine, while dedicated Civil Air Patrol Honor Guard units execute ceremonial drill derived from Air Force Honor Guard procedures.
+          </div>
+
+          <!-- Section 1: Two Pillars of Drill -->
+          <section id="pillars" class="content-section">
+            <h2>Regulation Drill vs. Ceremonial Drill</h2>
+            <p>Understanding which doctrinal manual applies to an event prevents unauthorized mixing of marching styles and commands:</p>
+
+            <h3>Regulation Drill (CAPP 60-33 &amp; DAFPAM 34-1203)</h3>
+            <p>Used for all squadron formations, cadet physical fitness formations, encampment reviews, cadet competitions, and standard four-person color guards. Movements emphasize crisp, rhythmic execution at a standard quick-time pace.</p>
+
+            <h3>Ceremonial Drill (DAFMAN 34-165)</h3>
+            <p>Reserved exclusively for trained Civil Air Patrol Honor Guard contingents performing at funerals, memorials, wreath-laying ceremonies, and formal state or national events. Ceremonial drill features measured slow-time cadences, stylized facing pauses, heels and toes placed completely together at Attention, and deliberate manual-of-arms transitions.</p>
           </section>
 
-          <section id="guidance">
-            <h2>Governing Doctrine</h2>
-            <p>Unlike Honor Guards, color guards strictly adhere to standard Air Force and CAP drill publications:</p>
-            <ul>
-              <li><strong>CAPP 60-33:</strong> <em>Civil Air Patrol Drill and Ceremonies</em> (Chapter 7)</li>
-              <li><strong>DAFPAM 34-1203:</strong> <em>Air Force Drill and Ceremonies</em></li>
-              <li><strong>TC 3-21.5:</strong> <em>U.S. Army Drill and Ceremonies</em> (for weapon manual-of-arms)</li>
-            </ul>
+          <!-- Section 2: Standards & Measurements Table -->
+          <section id="standards" class="content-section">
+            <h2>Cadence &amp; Step Specifications</h2>
+            <p>Consistent spacing and timing ensure entire flights and color guards move as a single cohesive unit:</p>
+
+            <div class="table-container">
+              <table class="cap-table">
+                <thead>
+                  <tr>
+                    <th>Movement / Metric</th>
+                    <th>Regulation Standard</th>
+                    <th>Operational Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Quick Time Cadence</td>
+                    <td>100 to 120 steps per minute</td>
+                    <td>Standard marching tempo for flights, squadrons, and color guards</td>
+                  </tr>
+                  <tr>
+                    <td>Double Time Cadence</td>
+                    <td>180 steps per minute</td>
+                    <td>Running cadence used for rapid movement without weapons or colors</td>
+                  </tr>
+                  <tr>
+                    <td>Full Step Length</td>
+                    <td>24 inches (heel to heel)</td>
+                    <td>Measured from the heel of one foot to the heel of the other</td>
+                  </tr>
+                  <tr>
+                    <td>Half Step &amp; Back Step</td>
+                    <td>12 inches</td>
+                    <td>Used for short alignment adjustments and color guard wheeling pivots</td>
+                  </tr>
+                  <tr>
+                    <td>Side Step (Right / Left)</td>
+                    <td>12 inches</td>
+                    <td>Executed from the Halt only; arms remain pinned at the sides</td>
+                  </tr>
+                  <tr>
+                    <td>Normal Interval</td>
+                    <td>One arm&rsquo;s length</td>
+                    <td>Measured from the left shoulder of the element leader to the right arm</td>
+                  </tr>
+                  <tr>
+                    <td>Close Interval</td>
+                    <td>4 inches between elbows</td>
+                    <td>Left hand placed on the hip with the elbow aligned toward the rear</td>
+                  </tr>
+                  <tr>
+                    <td>Distance Between Ranks</td>
+                    <td>40 inches</td>
+                    <td>Measured from the chest of one cadet to the back of the cadet ahead</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
-          <section id="distinction">
-            <h2>Operational Scope</h2>
-            <p>Color guards are appropriate for general CAP ceremonies held at the squadron and group level (e.g., encampment graduations, squadron changes of command). When civic parades celebrate events like the 4th of July, Memorial Day, or local founder anniversaries, a well-trained color guard is the prescribed asset.</p>
-          </section>
-        </article>
       </div>
     </main>
   </div>
 
+  <!-- Footer Web Component -->
   <site-footer></site-footer>
 </body>
+
 </html>

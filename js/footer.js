@@ -12,15 +12,11 @@ export class SiteFooter extends HTMLElement {
       <footer class="full-width">
         <!-- Top Footer Segment: 4 Columns -->
         <div class="footer">
-          <div class="container-inner footer-grid-4">
+          <div class="container-inner grid-3">
             <!-- Col 1: Headquarters & Contact -->
             <div class="footer-col">
               <h5>Civil Air Patrol</h5>
               <p class="footer-subheading">Honor Guard</p>
-              <p class="footer-contact">
-                <a href="tel:8772279142">877.227.9142</a><br>
-                <a href="mailto:info@gocivilairpatrol.com">info@gocivilairpatrol.com</a>
-              </p>
               <span class="footer-badge">Unoffical site</span>
             </div>
 
@@ -36,12 +32,6 @@ export class SiteFooter extends HTMLElement {
               <h5>Motto</h5>
               <p class="footer-mission">
                 Not to set the standards, but to exceed them!
-              </p>
-            </div>
-            <div class="footer-col">
-              <h5>Quick Links</h5>
-              <p class="footer-mission">
-                
               </p>
             </div>
           </div>
@@ -110,8 +100,8 @@ export class SiteFooter extends HTMLElement {
         content.className = "flex-col gap-sm text-left text-sm";
         content.innerHTML = `
           <p>This website is an unofficial supplemental study aid and is not an official publication, product, endorsement, or examination of Civil Air Patrol, the United States Air Force, or the United States Government.</p>
-          <p>The practice questions are provided for education and review. They do not reproduce, predict, or guarantee questions on any official CAP examination, and successful performance on these practice tests does not guarantee a passing score on an official assessment.</p>
-          <p>Cadets should use the current official Civil Air Patrol curriculum, regulations, and testing guidance as the authoritative sources. If this site conflicts with current official CAP material, the official material controls.</p>
+          <p>The practice questions are provided for education and review. They do not reproduce, predict, or guarantee questions on any CAP examination, and successful performance on these practice tests does not guarantee a passing score on an official assessment.</p>
+          <p>Cadets should use the current Civil Air Patrol curriculum, regulations, and testing guidance as the authoritative sources. If this site conflicts with current CAP material, the official material controls.</p>
         `;
         showModal(content, "Official Disclaimer");
       };

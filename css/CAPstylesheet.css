@@ -45,7 +45,6 @@ picture,
 video,
 canvas,
 svg {
-	display: block;
 	max-width: 100%;
 	height: auto;
 }
@@ -817,7 +816,14 @@ footer {
 	padding: 36px 0 28px 0;
 }
 
-.footer-grid-4 {
+.grid-3 {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px;
+	align-items: start;
+}
+
+.grid-4 {
 	display: grid;
 	grid-template-columns: repeat(4, 1fr);
 	gap: 20px;
