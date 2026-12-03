@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Honor Guard Online Exam - Civil Air Patrol Honor Guard</title>
+  <title>Honor Guard Online Exam</title>
 
   <!-- Typography matching stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,9 +23,7 @@
   <style>
     /* Scoped Quiz Engine Styling matching CAPstylesheet.css */
     .quiz-wrapper {
-      background: var(--body);
-      border: 1px solid #d1d5db;
-      padding: 20px;
+      border: 0px solid #d1d5db;
       margin: 20px 0;
     }
 
@@ -183,7 +181,7 @@
             <div class="quiz-wrapper" id="hg-quiz-container">
               <div class="quiz-status-bar">
                 <span id="quiz-progress-text">Answered: 0 / 12</span>
-                <span>Passing Standard: 80% (10/12)</span>
+                <span>Passing: 80%</span>
               </div>
 
               <form id="hg-exam-form">
@@ -202,15 +200,7 @@
               </div>
             </div>
           </section>
-
-          <!-- Section 2: Official HGA Evaluation Standards -->
-          <section id="evaluation-standards" class="content-section">
-            <h2>Honor Guard Academy Evaluation Breakdown</h2>
-            <p>At an accredited Civil Air Patrol Honor Guard Academy, cadets are evaluated across academic, uniform, and ceremonial performance blocks.</p>
-
-          </section>
         </article>
-
 
       </div>
     </main>
@@ -225,19 +215,19 @@
     const EXAM_QUESTIONS = [
       {
         id: "q1",
-        question: "1. Which Department of the Air Force manual serves as the primary procedural reference for Civil Air Patrol Honor Guard ceremonial drill?",
+        question: "1. Which publcation serves as the primary reference for Civil Air Patrol Honor Guard ceremonial drill?",
         options: [
-          "DAFPAM 34-1203, Drill and Ceremonies",
-          "DAFMAN 34-165, Honor Guards",
-          "AFPAM 34-1202, Guide to Protocol",
-          "TC 3-21.5, Drill and Ceremonies"
+          "CAPP 60-33",
+          "DAFMAN 34-165",
+          "AFPAM 34-1202",
+          "TC 3-21.5"
         ],
         answer: 1,
         rationale: "DAFMAN 34-165 governs Honor Guard ceremonial drill (slow cadence, high mark time, toes together at Attention), whereas DAFPAM 34-1203 and CAPP 60-33 govern standard regulation and color guard drill."
       },
       {
         id: "q2",
-        question: "2. Which of the following items is prohibited for use by Civil Air Patrol Honor Guards under CAPR 39-1 and CAPR 60-2?",
+        question: "2. Which of the following is prohibited for use by Civil Air Patrol under CAPR 39-1 and CAPR 60-2?",
         options: [
           "Deactivated replica M1 parade rifles",
           "White web pistol belts with chrome keepers",
@@ -249,7 +239,7 @@
       },
       {
         id: "q3",
-        question: "3. During funeral details, what is the strict safety rule regarding Civil Air Patrol Honor Guardsmen and caskets?",
+        question: "3. During funeral details, what is the safety rule regarding Civil Air Patrol Honor Guardsmen and caskets?",
         options: [
           "Cadets may act as pallbearers only if supervised by a senior member",
           "CAP Honor Guardsmen are prohibited from acting as pallbearers to carry a casket",
@@ -261,7 +251,7 @@
       },
       {
         id: "q4",
-        question: "4. When wearing the Service Dress Honor Guard Uniform (Class A), where is the white pistol belt positioned?",
+        question: "4. When wearing the Service Dress Honor Guard Uniform, where is the white pistol belt positioned?",
         options: [
           "Over the top coat button",
           "Directly over the trouser waistband beneath the coat",
@@ -285,7 +275,7 @@
       },
       {
         id: "q6",
-        question: "6. In the Order of Precedence for flag displays (CAPR 900-2), where are Civil Air Patrol flags positioned?",
+        question: "6. In the Order of Precedence for flag displays, where are Civil Air Patrol flags positioned?",
         options: [
           "Immediately after State and Territorial flags",
           "Immediately following the United States Flag and ahead of foreign national flags",
@@ -299,13 +289,13 @@
         id: "q7",
         question: "7. Which uniform combination is the ONLY authorized Honor Guard uniform for funeral or memorial services?",
         options: [
-          "Blue Service Honor Guard Uniform (Class B) with short sleeves",
-          "Service Dress Honor Guard Uniform (Class A)",
-          "Standard Corporate Service Uniform",
-          "Airman Battle Uniform (ABU) with white gloves"
+          "Blue Service Honor Guard Uniform",
+          "Service Dress Honor Guard Uniform",
+          "Honor Guard Ceremonial Uniform",
+          "Color guard Ceremonial Uniform"
         ],
         answer: 1,
-        rationale: "The Service Dress Honor Guard Uniform (Class A) is the only acceptable Honor Guard uniform for funeral or memorial services; Class B may never be substituted due to warm weather."
+        rationale: "The Service Dress Honor Guard Uniform is the only acceptable Honor Guard uniform for funeral or memorial services; Class B may never be substituted due to warm weather."
       },
       {
         id: "q8",
@@ -329,7 +319,7 @@
           "Cadet Color Guard commanders only"
         ],
         answer: 1,
-        rationale: "Per CAPR 60-1 §8.4.6.2, cadet Honor Guard members wear the Vanguard-standard silver shoulder cord; adult leaders are prohibited from wearing Honor Guard shoulder cords."
+        rationale: "Per CAPR 60-1 §8.4.6.2, cadet Honor Guard members wear the silver shoulder cord; adult leaders are prohibited from wearing Honor Guard shoulder cords."
       },
       {
         id: "q10",
@@ -337,7 +327,7 @@
         options: [
           "Permanently after graduating from a Regional Honor Guard Academy",
           "Only while participating at activities where assigned as the CAP Honor Guard First Sergeant",
-          "Whenever serving as C/OIC of a Colors Element",
+          "Whenever serving as Squadron First Sergeant",
           "During all regular squadron meetings"
         ],
         answer: 1,
@@ -359,10 +349,10 @@
         id: "q12",
         question: "12. What is the Civil Air Patrol Honor Guard Motto?",
         options: [
-          "Semper Vigilans – Always Vigilant",
-          "Sharp, Crisp, and Motionless by Choice",
+          "Honor Guard - With Honor and Pride!",
+          "Honor Guard - Sharp, Crisp, and Motionless by Choice!",
           "Honor Guard - Not to set the standards, but to exceed them!",
-          "Service Before Self, Precision in All Things"
+          "Honor Guard - Service Before Self, Precision in All Things!"
         ],
         answer: 2,
         rationale: "The Honor Guard Motto is: 'Honor Guard - Not to set the standards, but to exceed them!'"

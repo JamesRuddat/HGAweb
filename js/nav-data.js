@@ -6,7 +6,7 @@ export const NAV_STRUCTURE = [
             { title: "Who We Are", href: "/pages/about/who-we-are.html" },
             { title: "Program History", href: "/pages/about/history.html" },
             { title: "From the Commandant", href: "/pages/about/commandant.html" },
-                        { title: "Unoffical Website", href: "/pages/home.html" }
+                        { title: "About This Repository", href: "/pages/home.html" }
 
         ]
     },
@@ -22,11 +22,12 @@ export const NAV_STRUCTURE = [
                 title: "Honor Guard Academy",
                 href: "/pages/honor-guard/honor-guard-academy/about.html",
                 children: [
-                    { title: "Curriculum", href: "/pages/honor-guard/honor-guard-academy/curriculum.html" },
-                    { title: "Cadre & Staff", href: "/pages/honor-guard/honor-guard-academy/cadre.html" },
-                    { title: "Graduation Criteria", href: "/pages/honor-guard/honor-guard-academy/standards.html" }
+                    { title: "Curriculum", href: "/pages/honor-guard/honor-guard-academy/template.html" },
+                    { title: "Cadre & Staff", href: "/pages/honor-guard/honor-guard-academy/template.html" },
+                    { title: "Graduation Criteria", href: "/pages/honor-guard/honor-guard-academy/template.html" }
                 ]
-            }
+            },
+            { title: "HGA Remote Training", href: "/pages/template.html" },
         ]
     },
     {

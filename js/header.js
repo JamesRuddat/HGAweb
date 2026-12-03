@@ -3,6 +3,106 @@ import { NAV_STRUCTURE } from "/js/nav-data.js";
 export class SiteHeader extends HTMLElement {
   connectedCallback() {
     this.renderShell();
+    this.applyAutoSEO();
+  }
+
+  applyAutoSEO() {
+    const baseUrl = "https://nhga.netlify.app";
+    const path = window.location.pathname;
+    const fullUrl = `${baseUrl}${path}`;
+
+    // 1. Block search engines from indexing unfinished template pages
+    if (path.includes("template.html")) {
+      if (!document.querySelector('meta[name="robots"]')) {
+        const robots = document.createElement("meta");
+        robots.name = "robots";
+        robots.content = "noindex, follow";
+        document.head.appendChild(robots);
+      }
+      return;
+    }
+
+    // 2. Auto-inject canonical link if not already hardcoded
+    if (!document.querySelector('link[rel="canonical"]')) {
+      const canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      canonical.href = fullUrl;
+      document.head.appendChild(canonical);
+    }
+
+    // 3. Build breadcrumb trail from NAV_STRUCTURE
+    const trail = [{ name: "Home", url: `${baseUrl}/` }];
+    for (const section of NAV_STRUCTURE) {
+      if (section.href === path) {
+        trail.push({ name: section.title, url: `${baseUrl}${section.href}` });
+      } else if (section.children) {
+        for (const child of section.children) {
+          if (child.href === path) {
+            trail.push({ name: section.title, url: `${baseUrl}${section.href}` });
+            trail.push({ name: child.title, url: `${baseUrl}${child.href}` });
+          } else if (child.children) {
+            for (const sub of child.children) {
+              if (sub.href === path) {
+                trail.push({ name: section.title, url: `${baseUrl}${section.href}` });
+                trail.push({ name: child.title, url: `${baseUrl}${child.href}` });
+                trail.push({ name: sub.title, url: `${baseUrl}${sub.href}` });
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // 4. Auto-inject fallback <meta name="description"> & Open Graph tags if missing
+    const pageTitle = document.title || `${trail[trail.length - 1].name} | Civil Air Patrol Honor Guard`;
+    const firstParagraph = document.querySelector(".main-content p")?.textContent?.trim();
+    const fallbackDesc = firstParagraph
+      ? firstParagraph.slice(0, 155) + (firstParagraph.length > 155 ? "..." : "")
+      : "Civil Air Patrol Honor Guard Academy training guide, drill manuals, uniform standards, and ceremonial protocols.";
+
+    if (!document.querySelector('meta[name="description"]')) {
+      const desc = document.createElement("meta");
+      desc.name = "description";
+      desc.content = fallbackDesc;
+      document.head.appendChild(desc);
+    }
+
+    const ogTags = {
+      "og:type": "website",
+      "og:site_name": "Civil Air Patrol Honor Guard",
+      "og:title": pageTitle,
+      "og:description": document.querySelector('meta[name="description"]')?.content || fallbackDesc,
+      "og:url": fullUrl,
+      "og:image": `${baseUrl}/assets/HGA/CAP%20HGA%20Seal.png`
+    };
+
+    for (const [property, content] of Object.entries(ogTags)) {
+      if (!document.querySelector(`meta[property="${property}"]`)) {
+        const meta = document.createElement("meta");
+        meta.setAttribute("property", property);
+        meta.content = content;
+        document.head.appendChild(meta);
+      }
+    }
+
+    // 5. Inject JSON-LD BreadcrumbList schema for rich search snippets
+    if (trail.length > 1 && !document.querySelector('script[data-auto-seo="breadcrumbs"]')) {
+      const schema = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: trail.map((item, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          name: item.name,
+          item: item.url
+        }))
+      };
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.setAttribute("data-auto-seo", "breadcrumbs");
+      script.textContent = JSON.stringify(schema);
+      document.head.appendChild(script);
+    }
   }
 
   renderNavItems(items, currentPath, isSub = false) {

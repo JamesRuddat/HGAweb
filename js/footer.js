@@ -17,7 +17,7 @@ export class SiteFooter extends HTMLElement {
             <div class="footer-col">
               <h5>Civil Air Patrol</h5>
               <p class="footer-subheading">Honor Guard</p>
-              <span class="footer-badge">Unoffical site</span>
+              <span class="footer-badge">Unoffical</span>
             </div>
 
             <!-- Col 2: Mission Statement -->
