@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bugle Call Scheduler</title>
+  <link rel="shortcut icon" href="/assets/HGA/CAP HG Colored Emblem.png" type="image/x-icon">
+  <link rel="stylesheet" href="/css/CAP-stylesheet.css">
+  <script type="module" src="/js/header.js"></script>
+  <script type="module" src="/js/side-nav.js"></script>
+  <script type="module" src="/js/footer.js"></script>
+  <script type="module" src="/js/breadcrumbs.js"></script>
+  <script type="module" src="/js/bugle-calls.js"></script>
+  <!-- AUTO-SEO-START -->
+  <meta name="description" content="Automated bugle call and ceremonial music scheduler for Civil Air Patrol encampments and Honor Guard academies.">
+  <link rel="canonical" href="https://nhga.netlify.app/pages/library/bugle-call-scheduler">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Civil Air Patrol Honor Guard">
+  <meta property="og:title" content="Bugle Call Scheduler">
+  <meta property="og:description" content="Automated bugle call and ceremonial music scheduler for Civil Air Patrol encampments and Honor Guard academies.">
+  <meta property="og:url" content="https://nhga.netlify.app/pages/library/bugle-call-scheduler">
+  <meta property="og:image" content="https://nhga.netlify.app/assets/HGA/CAP%20HG%20Colored%20Emblem.png">
+  <meta name="twitter:card" content="summary">
+  <!-- AUTO-SEO-END -->
+</head>
+<body>
+  <site-header></site-header>
+
+  <div class="content-container container-inner">
+    <side-nav></side-nav>
+
+    <main class="main">
+      <bread-crumbs></bread-crumbs>
+
+      <header class="main-content-header">
+        <h1>Bugle Call Scheduler</h1>
+      </header>
+
+      <div class="main-body-layout">
+        <article class="main-content">
+          <div class="note">
+            <strong id="nowPlaying">Playing: None</strong>
+          </div>
+
+          <section id="how-to-use" class="content-section">
+            <h2>How to Use</h2>
+            <p>
+              This tool automatically plays scheduled bugle calls and background music based on your device's local system clock. Keep this browser tab open (or browse other pages on this site) for scheduled calls to sound on time.
+            </p>
+            <ol>
+              <li>
+                Set Audio Levels: Adjust the Bugle Call Volume and Music Volume sliders.
+              </li>
+              <li>
+                Build Your Schedule: Under <em>Your Schedule</em>, choose a track from the dropdown, set a time, and click Add.
+              </li>
+              <li>
+                Edit or Reorder: Click Edit Schedule to unlock the table, adjust times, reorder simultaneous calls with &uarr; / &darr;, or remove entries with X. Click Save Schedule when finished.
+              </li>
+              <li>
+                Background Music (Optional): Click Start Music to play continuous ceremonial music. When a scheduled call approaches, background music automatically fades prior and resumes after the call.
+              </li>
+              <li>
+                Save or Load Presets: Your schedule is saved automatically in your browser. To back it up or load a preset, copy a preset block into the text box using <code>id|HH:MM</code> format (one entry per line) and click Load Schedule.
+              </li>
+            </ol>
+          </section>
+
+          <section id="audio-controls" class="content-section">
+            <h2>Volume &amp; Music Controls</h2>
+            <p>
+              <label for="bugleVolume">Bugle Call Volume:</label>
+              <input type="range" id="bugleVolume" min="0" max="1" step="0.05" value="1">
+            </p>
+            <p>
+              <label for="musicVolume">Music Volume:</label>
+              <input type="range" id="musicVolume" min="0" max="1" step="0.05" value="1">
+            </p>
+            <p>
+              <button type="button" id="musicToggleBtn" onclick="toggleMusic()">Start Music</button>
+            </p>
+          </section>
+
+          <section id="schedule-builder" class="content-section">
+            <h2>Your Schedule</h2>
+            <div id="builder"></div>
+          </section>
+
+          <section id="active-schedule" class="content-section">
+            <h2>Daily Schedule</h2>
+            <p>
+              <button type="button" id="editToggle">Edit Schedule</button>
+            </p>
+            <div class="table-container">
+              <table id="scheduleTable" class="cap-table">
+                <thead>
+                  <tr>
+                    <th>Call / Track</th>
+                    <th>Scheduled Time</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="import-export" class="content-section">
+            <h2>Import / Export Schedule &amp; Presets</h2>
+            <p>Copy or paste pipe-delimited schedule data (<code>id|HH:MM</code>):</p>
+            <textarea id="scheduleInput" rows="6" style="width: 100%; font-family: monospace; padding: 8px;"></textarea>
+            <p style="margin-top: 8px;">
+              <button type="button" onclick="importScheduleText()">Load Schedule</button>
+            </p>
+
+            <div class="table-container">
+              <table id="schedulePresets" class="cap-table">
+                <thead>
+                  <tr>
+                    <th>Schedule Presets</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <site-footer></site-footer>
+</body>
+</html>

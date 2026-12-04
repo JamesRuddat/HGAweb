@@ -66,11 +66,11 @@ export class SiteFooter extends HTMLElement {
         const content = document.createElement("div");
         content.className = "flex-col gap-sm text-left text-sm";
         content.innerHTML = `
-          <p><strong>1. Ownership:</strong> You retain all ownership rights and copyright to any original quiz questions, options, explanations, comments, or other text ("User Content") you submit or post to our website.</p>
-          <p><strong>2. License to Us:</strong> By submitting User Content, you grant capdrillquiz a worldwide, non-exclusive, royalty-free, perpetual, and transferable license to host, store, display, reproduce, modify, format, and distribute your content across our platform and associated services.</p>
-          <p><strong>3. Content Representations &amp; Warranties:</strong> You represent and warrant that your content is your original creation, does not infringe on third-party intellectual property, and complies with applicable laws.</p>
-          <p><strong>4. Moderation &amp; Responsibility:</strong> We reserve the right to review, edit, or remove User Content. You are solely responsible for content you post.</p>
-          <p><strong>5. Governing Law:</strong> These terms are governed by the laws of the State of Wisconsin.</p>
+          <p>1. Ownership: You retain all ownership rights and copyright to any original quiz questions, options, explanations, comments, or other text ("User Content") you submit or post to our website.</p>
+          <p>2. License to Us: By submitting User Content, you grant capdrillquiz a worldwide, non-exclusive, royalty-free, perpetual, and transferable license to host, store, display, reproduce, modify, format, and distribute your content across our platform and associated services.</p>
+          <p>3. Content Representations &amp; Warranties: You represent and warrant that your content is your original creation, does not infringe on third-party intellectual property, and complies with applicable laws.</p>
+          <p>4. Moderation &amp; Responsibility: We reserve the right to review, edit, or remove User Content. You are solely responsible for content you post.</p>
+          <p>5. Governing Law: These terms are governed by the laws of the State of Wisconsin.</p>
         `;
         showModal(content, "User-Generated Content & Ownership Terms");
       };

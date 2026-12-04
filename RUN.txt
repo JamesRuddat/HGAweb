@@ -1,0 +1,2 @@
+powershell -ExecutionPolicy Bypass -File .\inject-seo.ps1
+powershell -ExecutionPolicy Bypass -File .\build-search-index.ps1

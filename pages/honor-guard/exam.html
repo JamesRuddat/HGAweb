@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -14,8 +14,9 @@
     rel="stylesheet">
 
   <link rel="shortcut icon" href="/assets/HGA/CAP HG Colored Emblem.png" type="image/x-icon">
-  <link rel="stylesheet" href="/css/CAPstylesheet.css">
-  <script type="module" src="/js/header.js"></script>
+  <link rel="stylesheet" href="/css/CAP-stylesheet.css">
+    <script type="module" src="/js/header.js"></script>
+  <script type="module" src="/js/side-nav.js"></script>
   <script type="module" src="/js/footer.js"></script>
   <script src="/js/partials.js" defer></script>
   <script type="module" src="/js/breadcrumbs.js"></script>
@@ -134,6 +135,17 @@
       display: block;
     }
   </style>
+  <!-- AUTO-SEO-START -->
+  <meta name="description" content="This supplemental study examination evaluates your knowledge of Civil Air Patrol Honor Guard doctrine, uniform wear standards (CAPR 39-1), ceremonial drill...">
+  <link rel="canonical" href="https://nhga.netlify.app/pages/honor-guard/exam.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Civil Air Patrol Honor Guard">
+  <meta property="og:title" content="Honor Guard Online Exam">
+  <meta property="og:description" content="This supplemental study examination evaluates your knowledge of Civil Air Patrol Honor Guard doctrine, uniform wear standards (CAPR 39-1), ceremonial drill...">
+  <meta property="og:url" content="https://nhga.netlify.app/pages/honor-guard/exam.html">
+  <meta property="og:image" content="https://nhga.netlify.app/assets/HGA/CAP%20HG%20Colored%20Emblem.png">
+  <meta name="twitter:card" content="summary">
+  <!-- AUTO-SEO-END -->
 </head>
 
 <body>
@@ -142,24 +154,7 @@
 
   <!-- Main Layout Wrapper -->
   <div class="content-container container-inner">
-    <!-- 1. Left Side Nav -->
-    <aside class="side-nav">
-      <h4>Honor Guard</h4>
-      <ul>
-        <li><a href="/pages/honor-guard/creed.html">Creed &amp; Motto</a></li>
-        <li><a href="/pages/honor-guard/uniform.html">Uniform</a></li>
-        <li><a href="/pages/honor-guard/ceremonies.html">Ceremonies</a></li>
-        <li><a href="/pages/honor-guard/exam.html" class="active" aria-current="page">Exam</a></li>
-        <li class="has-sub">
-          <a href="/pages/honor-guard/honor-guard-academy/about.html">Honor Guard Academy</a>
-          <ul class="sub-nav">
-            <li><a href="/pages/honor-guard/hga/curriculum.html">Curriculum</a></li>
-            <li><a href="/pages/honor-guard/hga/cadre.html">Cadre Staff</a></li>
-            <li><a href="/pages/honor-guard/hga/standards.html">Graduation Criteria</a></li>
-          </ul>
-        </li>
-      </ul>
-    </aside>
+    <side-nav></side-nav>
 
     <!-- 2. Main Area -->
     <main class="main">
@@ -392,7 +387,7 @@
             <div class="quiz-q-title">${q.question}</div>
             <div class="quiz-options">${optionsHtml}</div>
             <div class="quiz-rationale" id="rationale-${q.id}">
-              <strong>Doctrinal Reference:</strong> ${q.rationale}
+              Doctrinal Reference: ${q.rationale}
             </div>
           </div>
         `;

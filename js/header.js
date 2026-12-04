@@ -1,9 +1,11 @@
 import { NAV_STRUCTURE } from "/js/nav-data.js";
+import { initGlobalAudio } from "/js/global-audio.js";
 
 export class SiteHeader extends HTMLElement {
   connectedCallback() {
     this.renderShell();
     this.applyAutoSEO();
+    initGlobalAudio();
   }
 
   applyAutoSEO() {
@@ -12,7 +14,7 @@ export class SiteHeader extends HTMLElement {
     const fullUrl = `${baseUrl}${path}`;
 
     // 1. Block search engines from indexing unfinished template pages
-    if (path.includes("template.html")) {
+    if (path.includes("template")) {
       if (!document.querySelector('meta[name="robots"]')) {
         const robots = document.createElement("meta");
         robots.name = "robots";
@@ -143,15 +145,19 @@ export class SiteHeader extends HTMLElement {
   }
 
   renderShell() {
-    const currentPath = window.location.pathname;
+    const currentPath = window.location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
 
     this.innerHTML = `
-        <!-- Top Announcement Banner -->
+<!-- Top Announcement Banner -->
       <div id="site-top-banner" class="top-banner full-width">
         <div class="container-inner top-banner-content">
-          <span class="banner-badge">NOTICE</span>
+          <span class="banner-badge">Unofficial</span>
           <span class="banner-text">
-            This repository is ordained and governed under the authoritative directive, counsel, and venerable wisdom of Mr. Ruddat.
+            Compiled and maintained by Mr. Ruddat.
+          </span>
+          <span id="global-now-playing" hidden style="display: inline-flex; align-items: center; gap: 8px;">
+            <span>Playing: None</span>
+            <button type="button" class="small-btn" onclick="toggleMusic()" style="padding: 2px 8px; font-size: 0.75rem;">Stop</button>
           </span>
         </div>
       </div>
@@ -163,19 +169,21 @@ export class SiteHeader extends HTMLElement {
             <img src="/assets/HGA/CAP HG Colored Emblem.png" alt="CAP HG Emblem" class="header-emblem">
             <div class="header-text">
               <h1>Civil Air Patrol Honor Guard</h1>
-              <h3>Academy Training &amp; Program Guide</h3>
+              <h3>Academy &amp; Program Guide</h3>
             </div>
           </div>
 
           <div class="header-right">
-            <div class="header-search-wrapper">
+            <div class="header-search-wrapper" style="position: relative;">
               <input 
                 type="text" 
                 id="nav-quiz-search" 
-                placeholder="Search..." 
-                aria-label="Search Subjects" 
+                placeholder="Search site..." 
+                aria-label="Search Entire Site" 
+                autocomplete="off"
                 class="header-search-input"
               />
+              <div id="site-search-results" class="search-results-dropdown" hidden></div>
             </div>
           </div>
         </div>
@@ -242,25 +250,92 @@ export class SiteHeader extends HTMLElement {
     });
   }
 
-  bindSearchInput() {
+async bindSearchInput() {
     const searchInput = this.querySelector("#nav-quiz-search");
-    if (!searchInput) return;
+    const resultsBox = this.querySelector("#site-search-results");
+    if (!searchInput || !resultsBox) return;
 
-    searchInput.addEventListener("input", (e) => {
+    let searchIndex = null;
+
+    // Lazy-load search-index.json the first time the user focuses or types
+    const loadIndex = async () => {
+      if (searchIndex) return searchIndex;
+      try {
+        const res = await fetch("/search-index.json");
+        searchIndex = await res.json();
+      } catch (err) {
+        console.error("Failed to load site search index:", err);
+        searchIndex = [];
+      }
+      return searchIndex;
+    };
+
+    searchInput.addEventListener("focus", loadIndex);
+
+    searchInput.addEventListener("input", async (e) => {
       const query = e.target.value.toLowerCase().trim();
-      const mainContent = document.querySelector(".main") || document.querySelector("main");
+      if (query.length < 2) {
+        resultsBox.hidden = true;
+        resultsBox.innerHTML = "";
+        return;
+      }
 
-      if (!mainContent) return;
+      const pages = await loadIndex();
+      const matches = [];
 
-      const searchableElements = mainContent.querySelectorAll("h1, h2, h3, h4, p, li, section");
-      searchableElements.forEach((el) => {
-        if (query === "") {
-          el.style.display = "";
-        } else {
-          const text = el.textContent.toLowerCase();
-          el.style.display = text.includes(query) ? "" : "none";
+      for (const page of pages) {
+        const titleLower = (page.title || "").toLowerCase();
+        const textLower = (page.text || "").toLowerCase();
+        const titleMatch = titleLower.includes(query);
+        const textIdx = textLower.indexOf(query);
+
+        if (titleMatch || textIdx !== -1) {
+          // Build a short snippet around the matched keyword
+          let snippet = "";
+          if (textIdx !== -1) {
+            const start = Math.max(0, textIdx - 45);
+            const end = Math.min(page.text.length, textIdx + query.length + 75);
+            snippet = (start > 0 ? "..." : "") + page.text.slice(start, end) + (end < page.text.length ? "..." : "");
+          } else {
+            snippet = page.text.slice(0, 110) + "...";
+          }
+
+          matches.push({
+            title: page.title,
+            url: page.url,
+            snippet,
+            score: titleMatch ? 2 : 1
+          });
         }
-      });
+      }
+
+      // Sort title matches first
+      matches.sort((a, b) => b.score - a.score);
+
+      if (matches.length === 0) {
+        resultsBox.innerHTML = `<div class="search-no-results">No matching pages found.</div>`;
+      } else {
+        resultsBox.innerHTML = matches
+          .slice(0, 8)
+          .map(
+            (m) => `
+            <a href="${m.url}" class="search-result-item">
+              <strong>${m.title}</strong>
+              <span>${m.snippet}</span>
+            </a>
+          `
+          )
+          .join("");
+      }
+
+      resultsBox.hidden = false;
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!this.contains(e.target)) {
+        resultsBox.hidden = true;
+      }
     });
   }
 }
