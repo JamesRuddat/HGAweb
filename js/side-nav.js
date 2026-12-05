@@ -17,6 +17,8 @@ export class SideNav extends HTMLElement {
       return;
     }
 
+    const parent = this.parentElement;
+
     // Replace <side-nav> directly with <aside class="side-nav"> so CSS selectors match
     this.outerHTML = `
       <aside class="side-nav">
@@ -26,6 +28,31 @@ export class SideNav extends HTMLElement {
         </ul>
       </aside>
     `;
+
+    // Attach mobile accordion toggle to the newly rendered <aside class="side-nav">
+    const asideEl = parent?.querySelector(":scope > aside.side-nav") || document.querySelector("aside.side-nav");
+    const headerEl = asideEl?.querySelector("h4");
+
+    if (asideEl && headerEl) {
+      headerEl.setAttribute("role", "button");
+      headerEl.setAttribute("tabindex", "0");
+      headerEl.setAttribute("aria-expanded", "false");
+
+      const toggleMenu = () => {
+        if (window.innerWidth <= 768) {
+          const isOpen = asideEl.classList.toggle("is-open");
+          headerEl.setAttribute("aria-expanded", String(isOpen));
+        }
+      };
+
+      headerEl.addEventListener("click", toggleMenu);
+      headerEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleMenu();
+        }
+      });
+    }
   }
 
   normalizePath(path) {

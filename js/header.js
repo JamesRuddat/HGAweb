@@ -120,7 +120,6 @@ export class SiteHeader extends HTMLElement {
         }
 
         if (isSub) {
-          // Level 2 Sub-dropdown
           return `
             <li class="dropdown">
               <a href="${item.href}">${item.title}</a>
@@ -131,7 +130,6 @@ export class SiteHeader extends HTMLElement {
           `;
         }
 
-        // Top-level dropdown
         return `
           <li class="dropdown ${isActive ? "active-nav" : ""}">
             <a href="${item.href}">${item.title}</a>
@@ -148,7 +146,7 @@ export class SiteHeader extends HTMLElement {
     const currentPath = window.location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
 
     this.innerHTML = `
-<!-- Top Announcement Banner -->
+      <!-- Top Announcement Banner -->
       <div id="site-top-banner" class="top-banner full-width">
         <div class="container-inner top-banner-content">
           <span class="banner-badge">Draft</span>
@@ -172,8 +170,8 @@ export class SiteHeader extends HTMLElement {
             </div>
           </div>
 
-          <div class="header-right">
-            <div class="header-search-wrapper" style="position: relative;">
+          <div class="header-right desktop-search-slot">
+            <div class="header-search-wrapper" id="site-search-wrapper" style="position: relative;">
               <input 
                 type="text" 
                 id="nav-quiz-search" 
@@ -191,11 +189,26 @@ export class SiteHeader extends HTMLElement {
       <!-- Navigation Bar -->
       <nav class="full-width" id="navbar">
         <div class="container-inner">
-          <button id="hamburger-btn" class="hamburger" aria-label="Toggle Navigation" type="button">
-            <span class="hamburger-bar"></span>
-            <span class="hamburger-bar"></span>
-            <span class="hamburger-bar"></span>
-          </button>
+          <div class="mobile-nav-bar">
+            <button id="hamburger-btn" class="hamburger" aria-label="Toggle Navigation" aria-expanded="false" type="button">
+              <span class="hamburger-icon">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+              </span>
+              <span class="hamburger-label">Menu</span>
+            </button>
+
+            <button id="mobile-search-btn" class="mobile-search-toggle" aria-label="Toggle Search" aria-expanded="false" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Mobile Search Dropdown Drawer -->
+          <div id="mobile-search-drawer" class="mobile-search-drawer"></div>
 
           <!-- Generated Navigation -->
           <ul id="nav-drawer" class="main-nav">
@@ -213,21 +226,70 @@ export class SiteHeader extends HTMLElement {
   bindMobileNav() {
     const hamburgerBtn = this.querySelector("#hamburger-btn");
     const navDrawer = this.querySelector("#nav-drawer");
+    const mobileSearchBtn = this.querySelector("#mobile-search-btn");
+    const mobileSearchDrawer = this.querySelector("#mobile-search-drawer");
+    const desktopSlot = this.querySelector(".desktop-search-slot");
+    const searchWrapper = this.querySelector("#site-search-wrapper");
+    const searchInput = this.querySelector("#nav-quiz-search");
+
+    // Move search bar between desktop header and mobile nav drawer cleanly
+    const syncSearchPlacement = () => {
+      if (window.innerWidth <= 768) {
+        if (!mobileSearchDrawer.contains(searchWrapper)) {
+          mobileSearchDrawer.appendChild(searchWrapper);
+        }
+      } else {
+        mobileSearchDrawer.classList.remove("is-open");
+        mobileSearchBtn?.setAttribute("aria-expanded", "false");
+        if (!desktopSlot.contains(searchWrapper)) {
+          desktopSlot.appendChild(searchWrapper);
+        }
+      }
+    };
+
+    syncSearchPlacement();
+    window.addEventListener("resize", syncSearchPlacement);
 
     if (hamburgerBtn && navDrawer) {
       hamburgerBtn.onclick = (e) => {
         e.stopPropagation();
-        hamburgerBtn.classList.toggle("is-active");
-        navDrawer.classList.toggle("is-open");
-      };
+        const isOpen = hamburgerBtn.classList.toggle("is-active");
+        navDrawer.classList.toggle("is-open", isOpen);
+        hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
 
-      document.addEventListener("click", (e) => {
-        if (!this.contains(e.target)) {
+        // Close search drawer if opening menu
+        if (isOpen && mobileSearchDrawer) {
+          mobileSearchDrawer.classList.remove("is-open");
+          mobileSearchBtn?.setAttribute("aria-expanded", "false");
+        }
+      };
+    }
+
+    if (mobileSearchBtn && mobileSearchDrawer) {
+      mobileSearchBtn.onclick = (e) => {
+        e.stopPropagation();
+        const isOpen = mobileSearchDrawer.classList.toggle("is-open");
+        mobileSearchBtn.setAttribute("aria-expanded", String(isOpen));
+
+        // Close nav drawer if opening search
+        if (isOpen && hamburgerBtn && navDrawer) {
           hamburgerBtn.classList.remove("is-active");
           navDrawer.classList.remove("is-open");
+          hamburgerBtn.setAttribute("aria-expanded", "false");
+          searchInput?.focus();
         }
-      });
+      };
     }
+
+    document.addEventListener("click", (e) => {
+      if (!this.contains(e.target)) {
+        hamburgerBtn?.classList.remove("is-active");
+        navDrawer?.classList.remove("is-open");
+        hamburgerBtn?.setAttribute("aria-expanded", "false");
+        mobileSearchDrawer?.classList.remove("is-open");
+        mobileSearchBtn?.setAttribute("aria-expanded", "false");
+      }
+    });
   }
 
   bindMobileDropdowns() {
@@ -249,14 +311,13 @@ export class SiteHeader extends HTMLElement {
     });
   }
 
-async bindSearchInput() {
+  async bindSearchInput() {
     const searchInput = this.querySelector("#nav-quiz-search");
     const resultsBox = this.querySelector("#site-search-results");
     if (!searchInput || !resultsBox) return;
 
     let searchIndex = null;
 
-    // Lazy-load search-index.json the first time the user focuses or types
     const loadIndex = async () => {
       if (searchIndex) return searchIndex;
       try {
@@ -289,7 +350,6 @@ async bindSearchInput() {
         const textIdx = textLower.indexOf(query);
 
         if (titleMatch || textIdx !== -1) {
-          // Build a short snippet around the matched keyword
           let snippet = "";
           if (textIdx !== -1) {
             const start = Math.max(0, textIdx - 45);
@@ -308,7 +368,6 @@ async bindSearchInput() {
         }
       }
 
-      // Sort title matches first
       matches.sort((a, b) => b.score - a.score);
 
       if (matches.length === 0) {
@@ -330,7 +389,6 @@ async bindSearchInput() {
       resultsBox.hidden = false;
     });
 
-    // Close dropdown when clicking outside
     document.addEventListener("click", (e) => {
       if (!this.contains(e.target)) {
         resultsBox.hidden = true;
