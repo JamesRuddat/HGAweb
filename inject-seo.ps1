@@ -5,7 +5,7 @@ $DefaultDesc = "Civil Air Patrol Honor Guard Academy training guide, drill manua
 $RootPath = (Get-Location).Path
 
 # Parse title -> href pairs directly from /js/nav-data.js
-$TitleMap = @{ "/index.html" = "Civil Air Patrol Honor Guard Repository" }
+$TitleMap = @{ "/index" = "Civil Air Patrol Honor Guard Repository" }
 $NavFile = Join-Path $RootPath "js\nav-data.js"
 if (Test-Path $NavFile) {
     $NavText = Get-Content $NavFile -Raw
@@ -18,13 +18,14 @@ if (Test-Path $NavFile) {
 # Loop through all .html files
 Get-ChildItem -Path $RootPath -Recurse -Filter "*.html" | ForEach-Object {
     $FullPath = $_.FullName
-    $WebPath = $FullPath.Substring($RootPath.Length).Replace("\", "/")
-    $PageUrl = if ($WebPath -eq "/index.html") { "$BaseUrl/" } else { "$BaseUrl$WebPath" }
+    $WebPath = $FullPath.Substring($RootPath.Length).Replace("\", "/") -replace '\.html$', ''
+    $PageUrl = if ($WebPath -eq "/index") { "$BaseUrl/" } else { "$BaseUrl$WebPath" }
 
-    $Html = Get-Content $FullPath -Raw -Encoding UTF8
+    $OriginalHtml = Get-Content $FullPath -Raw -Encoding UTF8
+    $HadExistingSeo = $OriginalHtml -match '<!-- AUTO-SEO-START -->[\s\S]*?<!-- AUTO-SEO-END -->'
 
     # Remove previous auto-injected block if re-running
-    $Html = [regex]::Replace($Html, '<!-- AUTO-SEO-START -->[\s\S]*?<!-- AUTO-SEO-END -->\s*', '')
+    $Html = [regex]::Replace($OriginalHtml, '<!-- AUTO-SEO-START -->[\s\S]*?<!-- AUTO-SEO-END -->\s*', '')
 
     # Get <title> or fallback to nav-data.js
     $TitleMatch = [regex]::Match($Html, '<title>(.*?)</title>', 'IgnoreCase')
@@ -39,7 +40,8 @@ Get-ChildItem -Path $RootPath -Recurse -Filter "*.html" | ForEach-Object {
     # Get first <p> inside .main-content for description
     $PMatch = [regex]::Match($Html, '<article class="main-content">[\s\S]*?<p>([\s\S]*?)</p>', 'IgnoreCase')
     $CleanText = if ($PMatch.Success) {
-        ([regex]::Replace($PMatch.Groups[1].Value, '<[^>]+>', '') -replace '\s+', ' ').Trim()
+        $RawText = [regex]::Replace($PMatch.Groups[1].Value, '<[^>]+>', '')
+        ([System.Net.WebUtility]::HtmlDecode($RawText) -replace '\s+', ' ').Trim()
     } else { "" }
 
     $Description = if ($CleanText.Length -gt 155) {
@@ -53,7 +55,7 @@ Get-ChildItem -Path $RootPath -Recurse -Filter "*.html" | ForEach-Object {
     $SafeTitle = $PageTitle.Replace('"', '&quot;')
     $SafeDesc = $Description.Replace('"', '&quot;')
 
-    if ($WebPath -like "*template.html*") {
+    if ($WebPath -like "*template*") {
         $SeoBlock = @"
 <!-- AUTO-SEO-START -->
   <meta name="robots" content="noindex, follow">
@@ -75,7 +77,15 @@ Get-ChildItem -Path $RootPath -Recurse -Filter "*.html" | ForEach-Object {
 "@
     }
 
-    $Html = $Html -replace '</head>', "  $SeoBlock`n</head>"
-    Set-Content -Path $FullPath -Value $Html -Encoding UTF8 -NoNewline
-    Write-Host "Updated SEO tags in $WebPath" -ForegroundColor Green
+    $NewHtml = $Html -replace '</head>', "  $SeoBlock`n</head>"
+
+    if ($NewHtml -ceq $OriginalHtml) {
+        Write-Host "Unchanged: $WebPath" -ForegroundColor DarkGray
+    } elseif ($HadExistingSeo) {
+        Set-Content -Path $FullPath -Value $NewHtml -Encoding UTF8 -NoNewline
+        Write-Host "Edited: $WebPath" -ForegroundColor Yellow
+    } else {
+        Set-Content -Path $FullPath -Value $NewHtml -Encoding UTF8 -NoNewline
+        Write-Host "Added: $WebPath" -ForegroundColor Green
+    }
 }

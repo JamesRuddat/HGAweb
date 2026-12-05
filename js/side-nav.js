@@ -3,7 +3,7 @@ import { NAV_STRUCTURE } from "/js/nav-data.js";
 
 export class SideNav extends HTMLElement {
   connectedCallback() {
-    const currentPath = window.location.pathname;
+    const currentPath = this.normalizePath(window.location.pathname);
     const section = this.findActiveSection(currentPath);
 
     if (!section || !section.children) {
@@ -28,6 +28,10 @@ export class SideNav extends HTMLElement {
     `;
   }
 
+  normalizePath(path) {
+    return path.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+  }
+
   findActiveSection(currentPath) {
     for (const section of NAV_STRUCTURE) {
       if (this.treeHasPath(section, currentPath)) return section;
@@ -44,21 +48,28 @@ export class SideNav extends HTMLElement {
   }
 
   treeHasPath(node, path) {
-    if (node.href === path) return true;
+    if (node.href && this.normalizePath(node.href) === path) return true;
     return (node.children || []).some((child) => this.treeHasPath(child, path));
   }
 
   renderItems(items, currentPath) {
     return items
       .map((item) => {
-        const isActive = currentPath === item.href;
-        const activeAttr = isActive ? ` class="active" aria-current="page"` : "";
+        const isExactActive = item.href && this.normalizePath(item.href) === currentPath;
+        const isBranchActive = !isExactActive && this.treeHasPath(item, currentPath);
+
+        const classes = [];
+        if (isExactActive || isBranchActive) classes.push("active");
+        if (isBranchActive) classes.push("active-parent");
+
+        const classAttr = classes.length ? ` class="${classes.join(" ")}"` : "";
+        const ariaAttr = isExactActive ? ` aria-current="page"` : "";
         const subItems = (item.children || []).filter((sub) => sub.showInSidebar !== false);
 
         if (subItems.length > 0) {
           return `
-            <li class="has-sub">
-              <a href="${item.href}"${activeAttr}>${item.title}</a>
+            <li class="has-sub${isBranchActive ? " active-parent" : ""}">
+              <a href="${item.href}"${classAttr}${ariaAttr}>${item.title}</a>
               <ul class="sub-nav">
                 ${this.renderItems(subItems, currentPath)}
               </ul>
@@ -66,7 +77,7 @@ export class SideNav extends HTMLElement {
           `;
         }
 
-        return `<li><a href="${item.href}"${activeAttr}>${item.title}</a></li>`;
+        return `<li><a href="${item.href}"${classAttr}${ariaAttr}>${item.title}</a></li>`;
       })
       .join("");
   }

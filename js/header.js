@@ -151,13 +151,12 @@ export class SiteHeader extends HTMLElement {
 <!-- Top Announcement Banner -->
       <div id="site-top-banner" class="top-banner full-width">
         <div class="container-inner top-banner-content">
-          <span class="banner-badge">Unofficial</span>
+          <span class="banner-badge">Draft</span>
           <span class="banner-text">
-            Compiled and maintained by Mr. Ruddat.
+            Draft curriculum and content.
           </span>
           <span id="global-now-playing" hidden style="display: inline-flex; align-items: center; gap: 8px;">
-            <span>Playing: None</span>
-            <button type="button" class="small-btn" onclick="toggleMusic()" style="padding: 2px 8px; font-size: 0.75rem;">Stop</button>
+            <span></span>
           </span>
         </div>
       </div>

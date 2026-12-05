@@ -15,7 +15,7 @@
 
   <link rel="shortcut icon" href="/assets/HGA/CAP HG Colored Emblem.png" type="image/x-icon">
   <link rel="stylesheet" href="/css/CAP-stylesheet.css">
-    <script type="module" src="/js/header.js"></script>
+  <script type="module" src="/js/header.js"></script>
   <script type="module" src="/js/side-nav.js"></script>
   <script type="module" src="/js/footer.js"></script>
   <script src="/js/partials.js" defer></script>
@@ -32,6 +32,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       background: var(--blue);
       color: var(--white);
       padding: 10px 16px;
@@ -40,6 +42,15 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+    }
+
+    .quiz-proctor-notice {
+      background: #fef2f2;
+      border-left: 4px solid var(--red);
+      color: var(--dark-grey);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
     }
 
     .quiz-question-card {
@@ -110,9 +121,17 @@
 
     .quiz-controls {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
       margin-top: 20px;
+    }
+
+    .quiz-nav-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .btn-secondary {
@@ -121,6 +140,11 @@
 
     .btn-secondary:hover {
       background-color: var(--dark-grey);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .quiz-results-panel {
@@ -135,14 +159,15 @@
       display: block;
     }
   </style>
-  <!-- AUTO-SEO-START -->
+
+    <!-- AUTO-SEO-START -->
   <meta name="description" content="This supplemental study examination evaluates your knowledge of Civil Air Patrol Honor Guard doctrine, uniform wear standards (CAPR 39-1), ceremonial drill...">
-  <link rel="canonical" href="https://nhga.netlify.app/pages/honor-guard/exam.html">
+  <link rel="canonical" href="https://nhga.netlify.app/pages/honor-guard/exams/exam">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Civil Air Patrol Honor Guard">
   <meta property="og:title" content="Honor Guard Online Exam">
   <meta property="og:description" content="This supplemental study examination evaluates your knowledge of Civil Air Patrol Honor Guard doctrine, uniform wear standards (CAPR 39-1), ceremonial drill...">
-  <meta property="og:url" content="https://nhga.netlify.app/pages/honor-guard/exam.html">
+  <meta property="og:url" content="https://nhga.netlify.app/pages/honor-guard/exams/exam">
   <meta property="og:image" content="https://nhga.netlify.app/assets/HGA/CAP%20HG%20Colored%20Emblem.png">
   <meta name="twitter:card" content="summary">
   <!-- AUTO-SEO-END -->
@@ -169,12 +194,37 @@
         <article class="main-content">
           <p>This supplemental study examination evaluates your knowledge of Civil Air Patrol Honor Guard doctrine, uniform wear standards (CAPR 39-1), ceremonial drill distinctions (DAFMAN 34-165), flag precedence (CAPR 900-2), and safety restrictions.</p>
 
-          <!-- Section 1: Interactive Practice Assessment -->
-          <section id="practice-exam" class="content-section">
-            <h2>Knowledge Practice Assessment</h2>
+          <!-- Section 1: Password Gate -->
+          <section id="exam-gate" class="content-section">
+            <h2>Access</h2>
+            <p>Enter the activity code provided by your Honor Guard Academy staff or leadership to begin the examination.</p>
+            <div id="exam-lockout-banner" style="display: none; background: #fef2f2; border-left: 4px solid var(--red); padding: 12px; margin-top: 12px; color: var(--dark-grey); font-size: 0.92rem;">
+              <strong>Closed-Book Session Ended:</strong> You navigated away from the exam window or tab. Your session has been reset. Re-enter the activity code to restart.
+            </div>
+            <form id="exam-unlock-form" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px;">
+              <input
+                type="password"
+                id="exam-password-input"
+                placeholder="Enter exam password"
+                required
+                style="padding: 8px 12px; border: 1px solid #d1d5db; font-size: 0.95rem;"
+              />
+              <button type="submit">Access Exam</button>
+            </form>
+            <p id="exam-gate-error" style="color: var(--red); font-weight: 700; margin-top: 10px; display: none;">
+              Incorrect password. Verify the access code with your cadre or OIC.
+            </p>
+          </section>
+
+          <!-- Section 2: Interactive Practice Assessment (Hidden until unlocked) -->
+          <section id="practice-exam" class="content-section" hidden>
+            <div class="quiz-proctor-notice" id="proctor-notice">
+              <strong>Closed-Book Exam Active:</strong> Do not switch tabs, open other windows, or navigate away from this page until you grade your exam. Leaving this window will immediately close and reset your test. (Reloading this page is permitted.)
+            </div>
 
             <div class="quiz-wrapper" id="hg-quiz-container">
               <div class="quiz-status-bar">
+                <span id="quiz-step-text">Question 1 of 12</span>
                 <span id="quiz-progress-text">Answered: 0 / 12</span>
                 <span>Passing: 80%</span>
               </div>
@@ -183,7 +233,11 @@
                 <div id="quiz-questions-list"></div>
 
                 <div class="quiz-controls">
-                  <button type="submit" id="btn-submit-exam">Grade Exam</button>
+                  <div class="quiz-nav-group">
+                    <button type="button" id="btn-prev-question" class="btn-secondary">Previous</button>
+                    <button type="button" id="btn-next-question">Next</button>
+                    <button type="submit" id="btn-submit-exam" style="display: none;">Grade Exam</button>
+                  </div>
                   <button type="button" id="btn-restart-exam" class="btn-secondary">Restart Test</button>
                 </div>
               </form>
@@ -191,7 +245,18 @@
               <div id="quiz-results-panel" class="quiz-results-panel">
                 <h3 id="results-headline" style="color: var(--blue); margin-bottom: 8px;">Exam Results</h3>
                 <p id="results-summary" style="font-size: 1rem; font-weight: 700;"></p>
-                <p id="results-guidance" style="margin-bottom: 0;"></p>
+                <p id="results-guidance"></p>
+
+                <!-- Completion Certificate Code -->
+                <div id="completion-code-box" style="display: none; margin-top: 14px; padding: 12px; background: #f3f4f6; border-left: 4px solid #15803d;">
+                  <div style="font-size: 0.85rem; color: var(--grey); margin-bottom: 4px;">
+                    <strong>Completion Verification Code:</strong> Provide this code to your instructor as proof of passing (no personal data is stored or transmitted).
+                  </div>
+                  <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 6px;">
+                    <code id="completion-code-text" style="font-size: 1.05rem; font-weight: 700; color: var(--dark-grey); background: #fff; padding: 4px 10px; border: 1px solid #d1d5db;"></code>
+                    <button type="button" id="btn-copy-code" class="small-btn">Copy Code</button>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
@@ -206,11 +271,180 @@
 
   <script>
     const EXAM_STORAGE_KEY = "cap_hg_practice_exam_v1";
+    const UNLOCK_SESSION_KEY = "cap_hg_exam_unlocked_v1";
+    const RELOAD_FLAG_KEY = "cap_hg_exam_reloading_v1";
 
+    // Base64-encoded password ("HGA2000")
+    // To change it, run btoa("YourNewPassword") in your browser console and paste the string here:
+    const EXAM_PASSWORD_B64 = "SEdBMjAwMA==";
+
+    // Secret salt used to sign completion codes (change this to any private phrase)
+    const COMPLETION_SALT = "NHGA-HONOR-GUARD-VERIFY-2026";
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    async function generateVerificationCode(pct) {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      const dateStamp = `${yyyy}${mm}${dd}`;
+      const nonce = Math.random().toString(36).substring(2, 6).toUpperCase();
+
+      const payload = `${pct}|${dateStamp}|${nonce}|${COMPLETION_SALT}`;
+      const sig = (await sha256Hex(payload)).slice(0, 6).toUpperCase();
+      return `HGA-${pct}-${dateStamp}-${nonce}-${sig}`;
+    }
+
+    // --- Password Gate & Closed-Book Lockout Logic ---
+    const gateSection = document.getElementById("exam-gate");
+    const examSection = document.getElementById("practice-exam");
+    const unlockForm = document.getElementById("exam-unlock-form");
+    const passwordInput = document.getElementById("exam-password-input");
+    const gateError = document.getElementById("exam-gate-error");
+    const lockoutBanner = document.getElementById("exam-lockout-banner");
+    const proctorNotice = document.getElementById("proctor-notice");
+
+    let isExamActive = false;
+    let isIntentionalReload = false;
+
+    function unlockExamUI() {
+      gateSection.hidden = true;
+      examSection.hidden = false;
+      lockoutBanner.style.display = "none";
+      isExamActive = true;
+    }
+
+    function lockAndResetExam(showBanner = true) {
+      isExamActive = false;
+      sessionStorage.removeItem(UNLOCK_SESSION_KEY);
+      localStorage.removeItem(EXAM_STORAGE_KEY);
+      savedAnswers = {};
+      currentIndex = 0;
+      isGraded = false;
+
+      examSection.hidden = true;
+      gateSection.hidden = false;
+      resultsPanelEl.classList.remove("visible");
+      codeBoxEl.style.display = "none";
+      passwordInput.value = "";
+      gateError.style.display = "none";
+
+      if (showBanner) {
+        lockoutBanner.style.display = "block";
+      }
+      renderQuestions();
+    }
+
+    // Check if the user reloaded vs returned after leaving
+    const navEntries = performance.getEntriesByType("navigation");
+    const isPageReload =
+      (navEntries.length > 0 && navEntries[0].type === "reload") ||
+      sessionStorage.getItem(RELOAD_FLAG_KEY) === "true";
+
+    sessionStorage.removeItem(RELOAD_FLAG_KEY);
+
+    if (sessionStorage.getItem(UNLOCK_SESSION_KEY) === "true") {
+      if (isPageReload) {
+        unlockExamUI();
+      } else {
+        // They previously navigated away or closed the tab
+        lockAndResetExam(true);
+      }
+    }
+
+    // Detect reload keyboard shortcuts (F5, Ctrl+R, Cmd+R) so they don't trigger lockout
+    window.addEventListener("keydown", (e) => {
+      if (
+        e.key === "F5" ||
+        ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "r")
+      ) {
+        isIntentionalReload = true;
+        sessionStorage.setItem(RELOAD_FLAG_KEY, "true");
+      }
+    });
+
+    // Prompt if clicking any link (including header/side-nav/footer links) while exam is active
+    document.addEventListener(
+      "click",
+      (e) => {
+        if (!isExamActive || isGraded) return;
+        const link = e.composedPath().find((el) => el.tagName === "A" && el.href);
+        if (link) {
+          const confirmLeave = confirm(
+            "Exam Warning: Leaving this page will close and reset your exam, and you will need to re-enter the access code. Do you want to leave?"
+          );
+          if (!confirmLeave) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          } else {
+            lockAndResetExam(false);
+          }
+        }
+      },
+      true
+    );
+
+    // Browser-level prompt when closing tab, typing a new URL, or reloading
+    window.addEventListener("beforeunload", (e) => {
+      if (!isExamActive || isGraded) return;
+      if (isIntentionalReload) {
+        sessionStorage.setItem(RELOAD_FLAG_KEY, "true");
+        return;
+      }
+      // Mark session so if they confirm leaving (not reloading), returning requires the code
+      e.preventDefault();
+      e.returnValue = "";
+    });
+
+    // Lock exam immediately if they switch tabs or switch to another window/app
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && isExamActive && !isGraded && !isIntentionalReload) {
+        // Short grace check in case this is a page reload
+        setTimeout(() => {
+          if (document.hidden && isExamActive && !isGraded && !isIntentionalReload) {
+            lockAndResetExam(true);
+          }
+        }, 150);
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (isExamActive && !isGraded && !isIntentionalReload) {
+        setTimeout(() => {
+          if (!document.hasFocus() && isExamActive && !isGraded && !isIntentionalReload) {
+            lockAndResetExam(true);
+          }
+        }, 150);
+      }
+    });
+
+    unlockForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const enteredHash = await sha256Hex(passwordInput.value.trim());
+      const expectedHash = await sha256Hex(atob(EXAM_PASSWORD_B64));
+      if (enteredHash === expectedHash) {
+        sessionStorage.setItem(UNLOCK_SESSION_KEY, "true");
+        gateError.style.display = "none";
+        unlockExamUI();
+      } else {
+        gateError.style.display = "block";
+        passwordInput.value = "";
+        passwordInput.focus();
+      }
+    });
+
+    // --- Exam Questions & Grading ---
     const EXAM_QUESTIONS = [
       {
         id: "q1",
-        question: "1. Which publcation serves as the primary reference for Civil Air Patrol Honor Guard ceremonial drill?",
+        question: "1. Which publication serves as the primary reference for Civil Air Patrol Honor Guard ceremonial drill?",
         options: [
           "CAPP 60-33",
           "DAFMAN 34-165",
@@ -355,23 +589,61 @@
     ];
 
     const questionsListEl = document.getElementById("quiz-questions-list");
+    const stepTextEl = document.getElementById("quiz-step-text");
     const progressTextEl = document.getElementById("quiz-progress-text");
     const examFormEl = document.getElementById("hg-exam-form");
+    const prevBtnEl = document.getElementById("btn-prev-question");
+    const nextBtnEl = document.getElementById("btn-next-question");
+    const submitBtnEl = document.getElementById("btn-submit-exam");
     const restartBtnEl = document.getElementById("btn-restart-exam");
     const resultsPanelEl = document.getElementById("quiz-results-panel");
     const resultsHeadlineEl = document.getElementById("results-headline");
     const resultsSummaryEl = document.getElementById("results-summary");
     const resultsGuidanceEl = document.getElementById("results-guidance");
+    const codeBoxEl = document.getElementById("completion-code-box");
+    const codeTextEl = document.getElementById("completion-code-text");
+    const copyCodeBtnEl = document.getElementById("btn-copy-code");
 
     let savedAnswers = JSON.parse(localStorage.getItem(EXAM_STORAGE_KEY) || "{}");
+    let currentIndex = 0;
+    let isGraded = false;
 
     function updateProgress() {
       const answeredCount = Object.keys(savedAnswers).length;
       progressTextEl.textContent = `Answered: ${answeredCount} / ${EXAM_QUESTIONS.length}`;
+      stepTextEl.textContent = isGraded
+        ? `Reviewing All ${EXAM_QUESTIONS.length} Questions`
+        : `Question ${currentIndex + 1} of ${EXAM_QUESTIONS.length}`;
+    }
+
+    function updateNavigation() {
+      if (isGraded) {
+        prevBtnEl.style.display = "none";
+        nextBtnEl.style.display = "none";
+        submitBtnEl.style.display = "none";
+        return;
+      }
+
+      prevBtnEl.style.display = "inline-block";
+      prevBtnEl.disabled = currentIndex === 0;
+
+      const isLastQuestion = currentIndex === EXAM_QUESTIONS.length - 1;
+      nextBtnEl.style.display = isLastQuestion ? "none" : "inline-block";
+      submitBtnEl.style.display = isLastQuestion ? "inline-block" : "none";
+    }
+
+    function showQuestion(index) {
+      currentIndex = index;
+      const cards = questionsListEl.querySelectorAll(".quiz-question-card");
+      cards.forEach((card, idx) => {
+        card.style.display = isGraded || idx === currentIndex ? "block" : "none";
+      });
+      updateProgress();
+      updateNavigation();
     }
 
     function renderQuestions() {
-      questionsListEl.innerHTML = EXAM_QUESTIONS.map((q, qIndex) => {
+      questionsListEl.innerHTML = EXAM_QUESTIONS.map((q) => {
         const optionsHtml = q.options.map((opt, optIndex) => {
           const isChecked = savedAnswers[q.id] === optIndex ? "checked" : "";
           return `
@@ -393,20 +665,48 @@
         `;
       }).join("");
 
-      // Bind change listeners for localStorage persistence
       questionsListEl.querySelectorAll('input[type="radio"]').forEach((radio) => {
         radio.addEventListener("change", (e) => {
+          if (isGraded) return;
           savedAnswers[e.target.name] = parseInt(e.target.value, 10);
           localStorage.setItem(EXAM_STORAGE_KEY, JSON.stringify(savedAnswers));
           updateProgress();
         });
       });
 
-      updateProgress();
+      showQuestion(currentIndex);
     }
 
-    examFormEl.addEventListener("submit", (e) => {
+    prevBtnEl.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        showQuestion(currentIndex - 1);
+      }
+    });
+
+    nextBtnEl.addEventListener("click", () => {
+      if (currentIndex < EXAM_QUESTIONS.length - 1) {
+        showQuestion(currentIndex + 1);
+      }
+    });
+
+    examFormEl.addEventListener("submit", async (e) => {
       e.preventDefault();
+
+      const firstUnansweredIndex = EXAM_QUESTIONS.findIndex(
+        (q) => savedAnswers[q.id] === undefined
+      );
+      if (firstUnansweredIndex !== -1) {
+        const proceed = confirm(
+          `You still have unanswered questions (starting at Question ${firstUnansweredIndex + 1}). Click OK to grade anyway, or Cancel to jump to Question ${firstUnansweredIndex + 1}.`
+        );
+        if (!proceed) {
+          showQuestion(firstUnansweredIndex);
+          return;
+        }
+      }
+
+      isGraded = true;
+      proctorNotice.style.display = "none";
       let score = 0;
 
       EXAM_QUESTIONS.forEach((q) => {
@@ -414,6 +714,7 @@
         const rationale = document.getElementById(`rationale-${q.id}`);
         const userChoice = savedAnswers[q.id];
 
+        card.style.display = "block";
         card.classList.remove("is-correct", "is-incorrect");
         rationale.classList.add("visible");
 
@@ -425,6 +726,9 @@
         }
       });
 
+      updateProgress();
+      updateNavigation();
+
       const pct = Math.round((score / EXAM_QUESTIONS.length) * 100);
       const passed = pct >= 80;
 
@@ -432,17 +736,34 @@
       resultsHeadlineEl.textContent = passed ? "Assessment Passed" : "Review Required";
       resultsHeadlineEl.style.color = passed ? "#15803d" : "var(--red)";
       resultsSummaryEl.textContent = `Score: ${score} out of ${EXAM_QUESTIONS.length} (${pct}%)`;
-      resultsGuidanceEl.textContent = passed
-        ? "You met the 80% mastery threshold. Review the doctrinal rationales above to reinforce any missed items."
-        : "An 80% score is required to meet academy mastery standards. Review the highlighted explanations above, consult CAPR 39-1 and DAFMAN 34-165, and click 'Restart Test' to try again.";
+
+      if (passed) {
+        resultsGuidanceEl.textContent = "You met the 80% mastery threshold. Copy your verification code below to confirm completion.";
+        const code = await generateVerificationCode(pct);
+        codeTextEl.textContent = code;
+        codeBoxEl.style.display = "block";
+      } else {
+        resultsGuidanceEl.textContent = "An 80% score is required to meet academy mastery standards. Review the highlighted explanations above, consult CAPR 39-1 and DAFMAN 34-165, and click 'Restart Test' to try again.";
+        codeBoxEl.style.display = "none";
+      }
 
       resultsPanelEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
+    copyCodeBtnEl.addEventListener("click", () => {
+      navigator.clipboard.writeText(codeTextEl.textContent);
+      copyCodeBtnEl.textContent = "Copied!";
+      setTimeout(() => { copyCodeBtnEl.textContent = "Copy Code"; }, 2000);
+    });
+
     restartBtnEl.addEventListener("click", () => {
       savedAnswers = {};
+      currentIndex = 0;
+      isGraded = false;
+      proctorNotice.style.display = "block";
       localStorage.removeItem(EXAM_STORAGE_KEY);
       resultsPanelEl.classList.remove("visible");
+      codeBoxEl.style.display = "none";
       renderQuestions();
     });
 
